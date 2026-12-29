@@ -1,0 +1,845 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teleconsulta — Instant Medical Consultations for You &amp; Your Family</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'off-white': '#F8FAFC',
+        'pure-white': '#FFFFFF',
+        'clinical-navy': '#0F172A',
+        'teal-accent': '#0D9488',
+        'teal-tint': '#E6F4F0',
+        'teal-border': '#BCE3DC',
+        'border-subtle': '#E2E8F0',
+        'success': '#12853D',
+        'success-bg': '#F0FDF4',
+        'warning': '#AE5F05',
+        'warning-bg': '#FFFBEB',
+        'error': '#DC2626',
+        'error-bg': '#FEF2F2',
+        'light-primary': '#006A61',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#005049',
+        'light-primary-container': '#E6F4F0',
+        'light-on-primary-container': '#003732',
+        'light-secondary': '#0F172A',
+        'light-on-secondary': '#FFFFFF',
+        'light-surface': '#F8FAFC',
+        'light-surface-card': '#FFFFFF',
+        'light-surface-muted': '#F1F5F9',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-variant': '#3F465C',
+        'light-outline': '#565E74',
+        'light-outline-variant': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'mono-metric': ['20px', { lineHeight: '26px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-off-white text-clinical-navy font-body antialiased selection:bg-teal-tint selection:text-light-primary" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- 1. Sticky Header -->
+  <header class="sticky top-0 z-40 bg-pure-white border-b border-border-subtle">
+    <div class="max-w-7xl mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+      <!-- Brand Logo -->
+      <a href="#" class="inline-flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent rounded-DEFAULT">
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-teal-tint border border-teal-border text-light-primary">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 4V20M4 12H20" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path>
+            <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.35"></circle>
+          </svg>
+        </span>
+        <span data-design-text-token="title-lg" class="font-title text-title-lg text-clinical-navy">Teleconsulta</span>
+      </a>
+
+      <!-- Primary Navigation -->
+      <nav aria-label="Main navigation" class="hidden lg:flex items-center gap-gutter-xl">
+        <a href="#teleconsultation" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Teleconsultation</span>
+        </a>
+        <a href="#monitoring" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Remote Monitoring</span>
+        </a>
+        <a href="#plans" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Plans</span>
+        </a>
+        <a href="#faq" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">FAQ</span>
+        </a>
+      </nav>
+
+      <!-- Header Actions -->
+      <div class="flex items-center gap-gutter-md">
+        <button type="button" onclick="openActionModal(&#39;Call a Doctor Now&#39;, &#39;Connect with an on-call physician in under 3 minutes by voice or video.&#39;)" class="hidden sm:inline-flex items-center gap-gutter-xs px-3 py-2 rounded-md text-light-primary hover:bg-teal-tint transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">call</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Call a Doctor</span>
+        </button>
+
+        <!-- COMPONENT: button-primary -->
+        <a href="#plans" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-6 py-3 rounded-md bg-light-primary text-light-on-primary hover:bg-light-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Comprar Telesalud</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. Hero Section (Split Layout) -->
+    <section id="teleconsultation" class="max-w-7xl mx-auto px-page-margin pt-12 pb-16 lg:pt-16 lg:pb-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+
+        <!-- Left Column: Copy, Dual CTAs, Inline Quick-Action Bar -->
+        <div class="lg:col-span-6 flex flex-col items-start gap-gutter-lg">
+          <!-- COMPONENT: badge-status -->
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-sm px-3.5 py-1.5 rounded-full bg-teal-tint text-light-primary border border-teal-border">
+            <span class="w-2 h-2 rounded-full bg-teal-accent" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">24/7 Virtual Care</span>
+          </span>
+
+          <div class="flex flex-col gap-gutter-md">
+            <!-- COMPONENT: typography-display -->
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-clinical-navy text-balance">
+              Instant Medical Consultations for You &amp; Your Family
+            </h1>
+
+            <!-- COMPONENT: typography-body -->
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+              Speak face-to-face with board-certified doctors in minutes from home. Share live home vitals securely and receive digital prescriptions sent straight to your pharmacy.
+            </p>
+          </div>
+
+          <!-- Dual CTAs -->
+          <div class="flex flex-wrap items-center gap-gutter-md pt-1">
+            <!-- COMPONENT: button-primary -->
+            <a href="#plans" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-6 py-3 rounded-md bg-light-primary text-light-on-primary hover:bg-light-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Comprar Telesalud</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+
+            <!-- COMPONENT: button-secondary -->
+            <button type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" onclick="openActionModal(&#39;Book a Consultation&#39;, &#39;Choose a general practitioner or pediatrician and pick a time slot that works for your family.&#39;)" class="inline-flex items-center justify-center gap-gutter-sm px-6 py-3 rounded-md bg-pure-white text-clinical-navy border border-border-subtle hover:border-teal-accent hover:bg-teal-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">calendar_today</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Book a Consultation</span>
+            </button>
+          </div>
+
+          <!-- Inline Quick-Action Bar -->
+          <div class="w-full pt-4 border-t border-border-subtle flex flex-wrap items-center gap-gutter-md">
+            <button type="button" onclick="openActionModal(&#39;Call a Doctor Now&#39;, &#39;Average wait time is 2 minutes 40 seconds. An on-call physician is ready to assist you.&#39;)" class="inline-flex items-center gap-gutter-sm text-light-primary hover:text-light-primary-hover transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent rounded-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">phone_in_talk</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Call a Doctor Now</span>
+            </button>
+
+            <span class="text-border-subtle select-none" aria-hidden="true">|</span>
+
+            <a href="#monitoring" class="inline-flex items-center gap-gutter-sm text-clinical-navy hover:text-light-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent rounded-sm">
+              <span class="material-symbols-outlined text-[18px] text-teal-accent" aria-hidden="true">monitor_heart</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Configure Remote Monitoring</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: High-Craft Video Consultation UI Mockup with Vitals Summary Overlay -->
+        <div class="lg:col-span-6">
+          <div class="bg-pure-white rounded-lg border border-border-subtle p-4 shadow-[0_12px_32px_-8px_rgba(15,23,42,0.08)]">
+            <!-- Mockup Top Bar -->
+            <div class="flex items-center justify-between gap-gutter-md pb-3 mb-3 border-b border-border-subtle">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-2.5 h-2.5 rounded-full bg-success" aria-hidden="true"></span>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-clinical-navy">Dr. Camila Reyes, MD</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hidden sm:inline">· Family Medicine</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-surface-muted text-light-on-surface-variant">
+                  <span class="material-symbols-outlined text-[14px] text-light-primary" aria-hidden="true">lock</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">08:42</span>
+                </span>
+              </div>
+            </div>
+
+            <!-- Video Feed Container -->
+            <div class="relative rounded-md overflow-hidden bg-light-surface-muted aspect-[4/3]">
+              <img src="images/image_1.png" alt="Dr. Camila Reyes speaking warmly during a live telehealth video consultation" class="w-full h-full object-cover object-top">
+
+              <!-- Family Self-View PiP -->
+              <div class="absolute top-3 right-3 w-28 sm:w-36 rounded-DEFAULT overflow-hidden border-2 border-pure-white shadow-md bg-pure-white">
+                <img src="images/image_2.png" alt="Mother and child at home during their video visit" class="w-full aspect-[4/3] object-cover">
+              </div>
+
+              <!-- Call Controls Pill (bottom right) -->
+              <div class="absolute bottom-3 right-3 flex items-center gap-2 bg-pure-white/95 border border-border-subtle rounded-full px-3 py-1.5 shadow-sm">
+                <button type="button" aria-label="Mute microphone" class="w-8 h-8 rounded-full inline-flex items-center justify-center text-clinical-navy hover:bg-light-surface-muted transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">mic</span>
+                </button>
+                <button type="button" aria-label="Toggle camera" class="w-8 h-8 rounded-full inline-flex items-center justify-center text-clinical-navy hover:bg-light-surface-muted transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">videocam</span>
+                </button>
+                <button type="button" aria-label="End consultation" class="w-8 h-8 rounded-full inline-flex items-center justify-center bg-error text-light-on-primary">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">call_end</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Vitals Summary Overlay Card (anchored cleanly below video feed inside the clinical frame for 100% legibility) -->
+            <div class="mt-3 rounded-md bg-off-white border border-border-subtle p-4">
+              <div class="flex items-center justify-between gap-gutter-sm mb-3">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-[18px] text-teal-accent" aria-hidden="true">ecg_heart</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-clinical-navy">Live Patient Vitals Summary</span>
+                </div>
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-success-bg text-success">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Synced · Normal</span>
+                </span>
+              </div>
+
+              <div class="grid grid-cols-3 gap-gutter-md">
+                <div class="bg-pure-white rounded-DEFAULT border border-border-subtle p-3">
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Heart Rate</p>
+                  <p data-design-text-token="mono-metric" class="font-mono text-mono-metric text-clinical-navy tabular-nums mt-0.5">72 <span class="text-body-sm font-body text-light-on-surface-variant">bpm</span></p>
+                </div>
+                <div class="bg-pure-white rounded-DEFAULT border border-border-subtle p-3">
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Oxygen (SpO₂)</p>
+                  <p data-design-text-token="mono-metric" class="font-mono text-mono-metric text-clinical-navy tabular-nums mt-0.5">98<span class="text-body-sm font-body text-light-on-surface-variant">%</span></p>
+                </div>
+                <div class="bg-pure-white rounded-DEFAULT border border-border-subtle p-3">
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Blood Pressure</p>
+                  <p data-design-text-token="mono-metric" class="font-mono text-mono-metric text-clinical-navy tabular-nums mt-0.5">118/76</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 3. Quick Actions Strip -->
+    <section id="monitoring" class="max-w-7xl mx-auto px-page-margin py-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+
+        <!-- Quick Action 1 -->
+        <button type="button" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" onclick="openActionModal(&#39;Request / Book Medical Consultation&#39;, &#39;Select immediate urgent care or schedule a family visit with your preferred specialist.&#39;)" class="group text-left h-full bg-pure-white rounded-lg border border-border-subtle p-6 flex flex-col justify-between gap-gutter-md hover:border-teal-accent transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent">
+          <div class="flex items-start justify-between gap-gutter-md">
+            <span class="inline-flex items-center justify-center w-12 h-12 rounded-md bg-teal-tint text-light-primary border border-teal-border">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">video_call</span>
+            </span>
+            <span class="material-symbols-outlined text-[20px] text-light-outline group-hover:text-light-primary transition-colors duration-state-change" aria-hidden="true">arrow_forward</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-clinical-navy">Request / Book Medical Consultation</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">See a general doctor or pediatrician on demand or by appointment.</p>
+          </div>
+        </button>
+
+        <!-- Quick Action 2 -->
+        <a href="#plans" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group text-left h-full bg-pure-white rounded-lg border border-border-subtle p-6 flex flex-col justify-between gap-gutter-md hover:border-teal-accent transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent">
+          <div class="flex items-start justify-between gap-gutter-md">
+            <span class="inline-flex items-center justify-center w-12 h-12 rounded-md bg-teal-tint text-light-primary border border-teal-border">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">verified_user</span>
+            </span>
+            <span class="material-symbols-outlined text-[20px] text-light-outline group-hover:text-light-primary transition-colors duration-state-change" aria-hidden="true">arrow_forward</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-clinical-navy">Buy Telehealth Plans</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Flexible monthly plans for individuals and whole families with zero hidden fees.</p>
+          </div>
+        </a>
+
+        <!-- Quick Action 3 -->
+        <button type="button" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" onclick="openActionModal(&#39;Set Up Smart Monitoring&#39;, &#39;Pair your blood pressure cuff, pulse oximeter, or glucometer to stream vitals directly to your care team.&#39;)" class="group text-left h-full bg-pure-white rounded-lg border border-border-subtle p-6 flex flex-col justify-between gap-gutter-md hover:border-teal-accent transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent">
+          <div class="flex items-start justify-between gap-gutter-md">
+            <span class="inline-flex items-center justify-center w-12 h-12 rounded-md bg-teal-tint text-light-primary border border-teal-border">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">devices</span>
+            </span>
+            <span class="material-symbols-outlined text-[20px] text-light-outline group-hover:text-light-primary transition-colors duration-state-change" aria-hidden="true">arrow_forward</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-clinical-navy">Set Up Smart Monitoring</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Connect home health sensors so your doctor reviews real-time vitals.</p>
+          </div>
+        </button>
+
+      </div>
+    </section>
+
+    <!-- 4. Plans & Services Comparison -->
+    <section id="plans" class="max-w-7xl mx-auto px-page-margin py-16 lg:py-20">
+      <div class="max-w-2xl mx-auto text-center flex flex-col items-center gap-gutter-sm mb-12">
+        <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-clinical-navy text-balance">
+          Transparent Telehealth Plans for Every Stage of Care
+        </h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+          Activate coverage immediately with unlimited consultations, digital prescriptions, and cancel-anytime flexibility.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch">
+
+        <!-- Tier 1: Individual -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-pure-white rounded-lg border border-border-subtle p-8 flex flex-col justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-lg">
+            <header class="flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-clinical-navy">Individual</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Essential 24/7 virtual care for one adult</p>
+            </header>
+
+            <div class="flex items-baseline gap-gutter-xs pb-6 border-b border-border-subtle">
+              <span data-design-text-token="headline-lg" class="font-mono text-headline-lg text-clinical-navy tabular-nums">$19</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">/ month</span>
+            </div>
+
+            <ul class="flex flex-col gap-gutter-md" aria-label="Individual plan features">
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-[20px] text-teal-accent shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-clinical-navy">Unlimited 24/7 video &amp; audio consultations</span>
+              </li>
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-[20px] text-teal-accent shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-clinical-navy">Instant digital prescriptions &amp; lab orders</span>
+              </li>
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-[20px] text-teal-accent shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-clinical-navy">7-day follow-up messaging with your doctor</span>
+              </li>
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-[20px] text-teal-accent shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-clinical-navy">Encrypted personal medical history</span>
+              </li>
+            </ul>
+          </div>
+
+          <footer>
+            <button type="button" onclick="openActionModal(&#39;Comprar Telesalud — Individual ($19/mo)&#39;, &#39;Instant activation for 1 adult member. Unlimited 24/7 doctor visits included.&#39;)" class="w-full inline-flex items-center justify-center px-6 py-3 rounded-md bg-teal-tint text-light-primary border border-teal-border hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Comprar Telesalud</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Tier 2: Family Care (Featured) -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-pure-white rounded-lg border-2 border-teal-accent p-8 flex flex-col justify-between gap-gutter-lg shadow-[0_12px_32px_-8px_rgba(15,23,42,0.08)]">
+          <div class="flex flex-col gap-gutter-lg">
+            <header class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-clinical-navy">Family Care</h3>
+                <span class="inline-flex items-center px-3 py-1 rounded-full bg-teal-tint text-light-primary border border-teal-border">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Most Popular</span>
+                </span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Complete coverage for up to 5 family members</p>
+            </header>
+
+            <div class="flex items-baseline gap-gutter-xs pb-6 border-b border-border-subtle">
+              <span data-design-text-token="headline-lg" class="font-mono text-headline-lg text-clinical-navy tabular-nums">$39</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">/ month</span>
+            </div>
+
+            <ul class="flex flex-col gap-gutter-md" aria-label="Family Care plan features">
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-[20px] text-teal-accent shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-clinical-navy">Up to 5 adults, children &amp; seniors covered</span>
+              </li>
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-[20px] text-teal-accent shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-clinical-navy">24/7 pediatricians &amp; family physicians</span>
+              </li>
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-[20px] text-teal-accent shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-clinical-navy">Remote vitals dashboard for parents &amp; seniors</span>
+              </li>
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-[20px] text-teal-accent shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-clinical-navy">Shared family care plan &amp; prescription tracking</span>
+              </li>
+            </ul>
+          </div>
+
+          <footer>
+            <button type="button" onclick="openActionModal(&#39;Comprar Telesalud — Family Care ($39/mo)&#39;, &#39;Covers up to 5 family members with 24/7 pediatricians, family doctors, and remote vitals sharing.&#39;)" class="w-full inline-flex items-center justify-center px-6 py-3 rounded-md bg-light-primary text-light-on-primary hover:bg-light-primary-hover transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Comprar Telesalud</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Tier 3: Priority 24/7 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-pure-white rounded-lg border border-border-subtle p-8 flex flex-col justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-lg">
+            <header class="flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-clinical-navy">Priority 24/7</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Continuous monitoring &amp; fast-track specialist access</p>
+            </header>
+
+            <div class="flex items-baseline gap-gutter-xs pb-6 border-b border-border-subtle">
+              <span data-design-text-token="headline-lg" class="font-mono text-headline-lg text-clinical-navy tabular-nums">$69</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">/ month</span>
+            </div>
+
+            <ul class="flex flex-col gap-gutter-md" aria-label="Priority 24/7 plan features">
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-[20px] text-teal-accent shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-clinical-navy">Everything in Family Care for up to 6 members</span>
+              </li>
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-[20px] text-teal-accent shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-clinical-navy">Priority &lt; 2 minute clinician connection queue</span>
+              </li>
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-[20px] text-teal-accent shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-clinical-navy">Smart vitals monitoring kit &amp; alert triage</span>
+              </li>
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-[20px] text-teal-accent shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-clinical-navy">Dedicated care coordinator &amp; specialist referrals</span>
+              </li>
+            </ul>
+          </div>
+
+          <footer>
+            <button type="button" onclick="openActionModal(&#39;Comprar Telesalud — Priority 24/7 ($69/mo)&#39;, &#39;Includes priority &lt; 2 min doctor access, smart monitoring kit, and dedicated care coordination.&#39;)" class="w-full inline-flex items-center justify-center px-6 py-3 rounded-md bg-teal-tint text-light-primary border border-teal-border hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Comprar Telesalud</span>
+            </button>
+          </footer>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 5. How It Works (3-Step Horizontal Flow) -->
+    <section class="max-w-7xl mx-auto px-page-margin py-12 lg:py-16">
+      <div class="bg-pure-white rounded-lg border border-border-subtle p-8 lg:p-12">
+        <div class="max-w-2xl mb-10 flex flex-col gap-gutter-xs">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-clinical-navy">
+            How It Works
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+            From symptom check to digital prescription in three clear steps.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-xl items-start">
+          <!-- Step 1 -->
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-teal-tint text-light-primary border border-teal-border shrink-0">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">touch_app</span>
+              </span>
+              <div class="hidden md:block h-px flex-1 bg-border-subtle" aria-hidden="true"></div>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Step 1</span>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-clinical-navy">Book or Call</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                Request an immediate call or schedule a convenient slot for yourself or a family member.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-teal-tint text-light-primary border border-teal-border shrink-0">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">videocam</span>
+              </span>
+              <div class="hidden md:block h-px flex-1 bg-border-subtle" aria-hidden="true"></div>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Step 2</span>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-clinical-navy">Video Visit</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                Meet face-to-face with a licensed physician who reviews your symptoms and live synced vitals.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-teal-tint text-light-primary border border-teal-border shrink-0">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">prescriptions</span>
+              </span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Step 3</span>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-clinical-navy">Digital Prescription &amp; Care Plan</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                Receive your digital prescription, lab referrals, and personalized care plan directly in your account.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. App Download Banner -->
+    <section class="max-w-7xl mx-auto px-page-margin py-8 lg:py-12">
+      <div class="bg-pure-white rounded-lg border border-border-subtle p-8 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <!-- Left Copy + Account CTA + Store Badges -->
+        <div class="lg:col-span-8 flex flex-col items-start gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-clinical-navy text-balance">
+              Your Family’s Health Record, Always Within Reach
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-prose text-pretty">
+              Create your patient account to manage family profiles, pair remote monitoring devices, and access digital prescriptions anytime.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <button type="button" onclick="openActionModal(&#39;Create Your Patient Account&#39;, &#39;Set up your secure HIPAA-protected patient profile in less than 60 seconds.&#39;)" class="inline-flex items-center justify-center gap-gutter-sm px-6 py-3 rounded-md bg-light-primary text-light-on-primary hover:bg-light-primary-hover transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_add</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Create Your Patient Account</span>
+            </button>
+
+            <!-- Apple App Store Badge -->
+            <a href="#app-ios" onclick="event.preventDefault(); openActionModal(&#39;Apple App Store&#39;, &#39;Teleconsulta for iOS (iPhone &amp; iPad) is ready for instant download.&#39;)" class="inline-flex items-center gap-3 px-4 py-2.5 rounded-md bg-clinical-navy text-light-on-secondary hover:bg-light-on-surface-variant transition-colors duration-state-change" aria-label="Download on the Apple App Store">
+              <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.67-.81 1.12-1.94 1-3.08-.96.04-2.13.64-2.82 1.45-.61.71-1.15 1.86-1 2.98 1.07.08 2.15-.54 2.82-1.35z"></path>
+              </svg>
+              <div class="flex flex-col text-left">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm leading-none">Download on the</span>
+                <span data-design-text-token="title-md" class="font-title text-title-md leading-tight">App Store</span>
+              </div>
+            </a>
+
+            <!-- Google Play Store Badge -->
+            <a href="#app-android" onclick="event.preventDefault(); openActionModal(&#39;Google Play Store&#39;, &#39;Teleconsulta for Android devices is ready for instant download.&#39;)" class="inline-flex items-center gap-3 px-4 py-2.5 rounded-md bg-clinical-navy text-light-on-secondary hover:bg-light-on-surface-variant transition-colors duration-state-change" aria-label="Get it on Google Play">
+              <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M3.61 1.814L13.793 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.34V3.154c0-.517.224-.998.61-1.34zm11.24 11.243l2.637 2.637-9.61 5.475 6.973-8.112zm3.74-3.741l2.586 1.473c.79.45.79 1.972 0 2.422l-2.586 1.473-2.852-2.684 2.852-2.684zM7.877 2.831l9.61 5.475-2.637 2.637-6.973-8.112z"></path>
+              </svg>
+              <div class="flex flex-col text-left">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm leading-none">GET IT ON</span>
+                <span data-design-text-token="title-md" class="font-title text-title-md leading-tight">Google Play</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right QR Code Placeholder -->
+        <div class="lg:col-span-4 flex justify-start lg:justify-end">
+          <div class="bg-off-white rounded-lg border border-border-subtle p-6 flex flex-col items-center text-center gap-gutter-sm">
+            <div class="w-36 h-36 bg-pure-white rounded-md border border-border-subtle p-3 flex items-center justify-center">
+              <!-- Crisp Geometric QR Code SVG -->
+              <svg class="w-full h-full text-clinical-navy" viewBox="0 0 100 100" fill="currentColor" aria-label="QR code to download the Teleconsulta mobile app">
+                <rect x="6" y="6" width="26" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="5"></rect>
+                <rect x="13" y="13" width="12" height="12" rx="1"></rect>
+                <rect x="68" y="6" width="26" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="5"></rect>
+                <rect x="75" y="13" width="12" height="12" rx="1"></rect>
+                <rect x="6" y="68" width="26" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="5"></rect>
+                <rect x="13" y="75" width="12" height="12" rx="1"></rect>
+                <rect x="42" y="8" width="6" height="6"></rect>
+                <rect x="52" y="8" width="6" height="6"></rect>
+                <rect x="42" y="18" width="6" height="14"></rect>
+                <rect x="52" y="24" width="6" height="6"></rect>
+                <rect x="8" y="42" width="12" height="6"></rect>
+                <rect x="26" y="42" width="10" height="6"></rect>
+                <rect x="44" y="42" width="12" height="12" rx="2" class="text-teal-accent"></rect>
+                <rect x="64" y="42" width="8" height="6"></rect>
+                <rect x="80" y="42" width="12" height="6"></rect>
+                <rect x="14" y="54" width="8" height="6"></rect>
+                <rect x="30" y="54" width="6" height="6"></rect>
+                <rect x="62" y="54" width="14" height="6"></rect>
+                <rect x="84" y="54" width="8" height="10"></rect>
+                <rect x="42" y="66" width="8" height="8"></rect>
+                <rect x="56" y="68" width="6" height="12"></rect>
+                <rect x="68" y="68" width="10" height="6"></rect>
+                <rect x="42" y="82" width="12" height="10"></rect>
+                <rect x="68" y="82" width="8" height="10"></rect>
+                <rect x="82" y="78" width="10" height="14"></rect>
+              </svg>
+            </div>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-clinical-navy">Scan to Get the App</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">iOS 16+ &amp; Android 12+</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Trust Badges, Family Testimonials & Compact FAQ -->
+    <section class="max-w-7xl mx-auto px-page-margin py-12 lg:py-16 flex flex-col gap-gutter-xl">
+
+      <!-- HIPAA / Privacy Trust Bar -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+        <div class="bg-pure-white rounded-lg border border-border-subtle p-5 flex items-center gap-gutter-md">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-teal-tint text-light-primary shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified_user</span>
+          </span>
+          <div>
+            <p data-design-text-token="title-md" class="font-title text-title-md text-clinical-navy">HIPAA Compliant</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Protected health data</p>
+          </div>
+        </div>
+
+        <div class="bg-pure-white rounded-lg border border-border-subtle p-5 flex items-center gap-gutter-md">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-teal-tint text-light-primary shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">encrypted</span>
+          </span>
+          <div>
+            <p data-design-text-token="title-md" class="font-title text-title-md text-clinical-navy">256-Bit Encrypted</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Private video &amp; chat</p>
+          </div>
+        </div>
+
+        <div class="bg-pure-white rounded-lg border border-border-subtle p-5 flex items-center gap-gutter-md">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-teal-tint text-light-primary shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">medical_services</span>
+          </span>
+          <div>
+            <p data-design-text-token="title-md" class="font-title text-title-md text-clinical-navy">Board-Certified</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Licensed clinicians</p>
+          </div>
+        </div>
+
+        <div class="bg-pure-white rounded-lg border border-border-subtle p-5 flex items-center gap-gutter-md">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-teal-tint text-light-primary shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">star</span>
+          </span>
+          <div>
+            <p data-design-text-token="title-md" class="font-title text-title-md text-clinical-navy tabular-nums">4.9 / 5 Rating</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">From 18,400+ families</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Family Testimonials -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+        <article class="h-full bg-pure-white rounded-lg border border-border-subtle p-6 flex flex-col justify-between gap-gutter-lg">
+          <p data-design-text-token="body-md" class="font-body text-body-md text-clinical-navy text-pretty">
+            “When our youngest woke up with an earache at 11 PM, we spoke to a pediatrician in three minutes and picked up the prescription first thing in the morning.”
+          </p>
+          <footer class="flex items-center gap-gutter-md pt-4 border-t border-border-subtle">
+            <img src="images/image_3.png" alt="Elena Morales" class="w-11 h-11 rounded-full object-cover shrink-0">
+            <div>
+              <p data-design-text-token="title-md" class="font-title text-title-md text-clinical-navy">Elena Morales</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Mother of two · Family Care</p>
+            </div>
+          </footer>
+        </article>
+
+        <article class="h-full bg-pure-white rounded-lg border border-border-subtle p-6 flex flex-col justify-between gap-gutter-lg">
+          <p data-design-text-token="body-md" class="font-body text-body-md text-clinical-navy text-pretty">
+            “Having my dad’s blood pressure readings sync automatically before his video check-in gives our whole family peace of mind without weekly clinic drives.”
+          </p>
+          <footer class="flex items-center gap-gutter-md pt-4 border-t border-border-subtle">
+            <img src="images/image_4.png" alt="Marcus Bennett" class="w-11 h-11 rounded-full object-cover shrink-0">
+            <div>
+              <p data-design-text-token="title-md" class="font-title text-title-md text-clinical-navy">Marcus Bennett</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Caregiver · Priority 24/7</p>
+            </div>
+          </footer>
+        </article>
+
+        <article class="h-full bg-pure-white rounded-lg border border-border-subtle p-6 flex flex-col justify-between gap-gutter-lg">
+          <p data-design-text-token="body-md" class="font-body text-body-md text-clinical-navy text-pretty">
+            “Warm, unhurried doctors who actually listen. The app is straightforward to use and my prescriptions always arrive at my local pharmacy within minutes.”
+          </p>
+          <footer class="flex items-center gap-gutter-md pt-4 border-t border-border-subtle">
+            <img src="images/image_5.png" alt="Sophia Lin" class="w-11 h-11 rounded-full object-cover shrink-0">
+            <div>
+              <p data-design-text-token="title-md" class="font-title text-title-md text-clinical-navy">Sophia Lin</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Individual Member</p>
+            </div>
+          </footer>
+        </article>
+      </div>
+
+      <!-- Compact FAQ Accordion -->
+      <div id="faq" class="bg-pure-white rounded-lg border border-border-subtle p-8">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-clinical-navy mb-6">Frequently Asked Questions</h2>
+        <div class="flex flex-col divide-y divide-border-subtle">
+          <details class="py-4 group" open>
+            <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-clinical-navy">How fast can I connect with a doctor?</span>
+              <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">expand_more</span>
+            </summary>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant mt-2 max-w-prose">
+              On-demand consultations connect in under 3 minutes on average, 24 hours a day. You can also schedule a specific time with a family doctor or pediatrician.
+            </p>
+          </details>
+          <details class="py-4 group">
+            <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-clinical-navy">Are digital prescriptions accepted at my local pharmacy?</span>
+              <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">expand_more</span>
+            </summary>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant mt-2 max-w-prose">
+              Yes. Our clinicians send electronically signed prescriptions directly to your preferred neighborhood pharmacy immediately after your video visit.
+            </p>
+          </details>
+          <details class="py-4 group">
+            <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-clinical-navy">Which home devices work with Remote Monitoring?</span>
+              <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">expand_more</span>
+            </summary>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant mt-2 max-w-prose">
+              Teleconsulta pairs via Bluetooth with standard blood pressure monitors, pulse oximeters, digital thermometers, and continuous glucose monitors.
+            </p>
+          </details>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Compact Footer -->
+  <footer class="bg-pure-white border-t border-border-subtle mt-8">
+    <div class="max-w-7xl mx-auto px-page-margin py-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-teal-tint text-light-primary">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 4V20M4 12H20" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path>
+            </svg>
+          </span>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-clinical-navy">Teleconsulta</span>
+        </div>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+          24/7 clinical teleconsultation &amp; smart family care.
+        </p>
+      </div>
+
+      <nav aria-label="Footer links" class="flex flex-wrap items-center gap-gutter-lg">
+        <a href="#teleconsultation" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors">
+          <span data-design-text-token="body-sm">Teleconsultation</span>
+        </a>
+        <a href="#monitoring" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors">
+          <span data-design-text-token="body-sm">Remote Monitoring</span>
+        </a>
+        <a href="#plans" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors">
+          <span data-design-text-token="body-sm">Plans</span>
+        </a>
+        <a href="#faq" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors">
+          <span data-design-text-token="body-sm">Privacy &amp; HIPAA</span>
+        </a>
+        <a href="#faq" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors">
+          <span data-design-text-token="body-sm">Terms of Care</span>
+        </a>
+      </nav>
+
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-outline">
+        © 2026 Teleconsulta Health. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Interactive Action Confirmation Modal -->
+  <div id="action-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-clinical-navy/40">
+    <div class="bg-pure-white rounded-lg border border-border-subtle max-w-md w-full p-6 flex flex-col gap-gutter-md shadow-[0_12px_32px_-8px_rgba(15,23,42,0.18)]">
+      <div class="flex items-start justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-teal-tint text-light-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">medical_services</span>
+          </span>
+          <h3 id="modal-title" data-design-text-token="title-lg" class="font-title text-title-lg text-clinical-navy">Action</h3>
+        </div>
+        <button type="button" onclick="closeActionModal()" aria-label="Close dialog" class="w-8 h-8 rounded-full inline-flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-muted">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <p id="modal-desc" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant"></p>
+      <div class="flex items-center justify-end gap-gutter-sm pt-2">
+        <button type="button" onclick="closeActionModal()" class="px-4 py-2 rounded-md border border-border-subtle text-clinical-navy hover:bg-light-surface-muted font-label text-label-md">
+          <span data-design-text-token="label-md">Close</span>
+        </button>
+        <button type="button" onclick="closeActionModal()" class="px-5 py-2 rounded-md bg-light-primary text-light-on-primary hover:bg-light-primary-hover font-label text-label-md">
+          <span data-design-text-token="label-md">Continue</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openActionModal(title, desc) {
+      var modal = document.getElementById('action-modal');
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-desc').textContent = desc;
+      modal.removeAttribute('hidden');
+    }
+    function closeActionModal() {
+      document.getElementById('action-modal').setAttribute('hidden', '');
+    }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeActionModal();
+    });
+  </script>
+
+
+</body></html>
